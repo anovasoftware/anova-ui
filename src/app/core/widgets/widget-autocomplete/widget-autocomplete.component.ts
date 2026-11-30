@@ -31,25 +31,58 @@ export class WidgetAutocompleteComponent extends WidgetBaseComponent {
   searchControl = new FormControl('');
   private formDialogService = inject(FormDialogService);
 
-  override ngOnInit(): void {
+  // override ngOnInit(): void {
+  //   super.ngOnInit();
+  //
+  //   // this.filteredOptions = this.field.dataOptions ?? [];
+  //   this.filteredOptions = [];
+  //
+  //   this.searchControl.valueChanges.subscribe(value => {
+  //     const search = typeof value === 'string' ? value.trim().toLowerCase() : '';
+  //
+  //     if (search.length < 3) {
+  //       this.filteredOptions = [];
+  //     } else {
+  //       this.filteredOptions = (this.field.dataOptions ?? []).filter(
+  //         option => option.displayValue.toLowerCase().includes(search)
+  //       );
+  //     }
+  //   });
+  // }
+override ngOnInit(): void {
     super.ngOnInit();
 
-    // this.filteredOptions = this.field.dataOptions ?? [];
     this.filteredOptions = [];
 
-    this.searchControl.valueChanges.subscribe(value => {
-      const search = typeof value === 'string' ? value.trim().toLowerCase() : '';
+    // Initialize the display value from the existing ID
+    const initialValue = this.formGroup.get(this.field.name)?.value;
 
-      if (search.length < 3) {
-        this.filteredOptions = [];
-      } else {
-        this.filteredOptions = (this.field.dataOptions ?? []).filter(
-          option => option.displayValue.toLowerCase().includes(search)
+    const initialOption = this.field.dataOptions?.find(
+        option => option.id === initialValue
+    );
+
+    if (initialOption) {
+        this.searchControl.setValue(
+            initialOption.displayValue,
+            {emitEvent: false}
         );
-      }
-    });
-  }
+    }
 
+    // Filter options as the user types
+    this.searchControl.valueChanges.subscribe(value => {
+        const search = typeof value === 'string'
+            ? value.trim().toLowerCase()
+            : '';
+
+        if (search.length < 3) {
+            this.filteredOptions = [];
+        } else {
+            this.filteredOptions = (this.field.dataOptions ?? []).filter(
+                option => option.displayValue.toLowerCase().includes(search)
+            );
+        }
+    });
+}
   optionSelected(option: DataOption | string): void {
     if (option === this.CREATE_NEW) {
       this.createNewRecord();

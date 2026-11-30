@@ -1,89 +1,225 @@
 <div class="stepper-header">
   <div>
-    <h3>Booking Review</h3>
-    <p>Review your booking details before completing the booking.</p>
+    <h3>Reservation Review</h3>
+    <p>Review your reservation details before completing the reservation.</p>
   </div>
 </div>
 
-
 <div class="container-stepper">
   @if (reviewContext?.event; as event) {
-    <mat-card class="app-card">
+    <mat-card class="app-card review-card">
       <mat-card-header>
-        <mat-card-title>Cruise Details</mat-card-title>
+        <mat-card-title>
+          <mat-icon>directions_boat</mat-icon>
+          Cruise Details
+        </mat-card-title>
       </mat-card-header>
-      <mat-divider></mat-divider>
 
       <mat-card-content>
-        <div class="review-row">
-          <span class="review-label">Cruise Name</span>
-          <span>{{ event.description }}</span>
-        </div>
+        <div class="review-details-grid">
+          <div class="review-detail">
+            <span class="review-label">Cruise Name</span>
+            <span class="review-value">{{ event.description }}</span>
+          </div>
 
-        <div class="review-row">
-          <span class="review-label">Cruise Code</span>
-          <span>{{ event.code }}</span>
-        </div>
+          <div class="review-detail">
+            <span class="review-label">Cruise Code</span>
+            <span class="review-value" title="{{ event.eventId}}">{{ event.code }}</span>
+          </div>
 
-        <div class="review-row">
-          <span class="review-label">Cruise Dates</span>
-          <span>
-            {{ event.eventStartDate | date:'MMM d, yyyy' }}
-            -
-            {{ event.eventEndDate | date:'MMM d, yyyy' }}
-          </span>
+          <div class="review-detail">
+            <span class="review-label">Cruise Dates</span>
+            <span class="review-value">
+            {{ event.eventStartDate | date:'d MMM yyyy' }}
+              -
+              {{ event.eventEndDate | date:'d MMM yyyy' }}
+            </span>
+          </div>
         </div>
       </mat-card-content>
     </mat-card>
   }
 </div>
-
-
 <div class="container-stepper">
   @if (reviewContext?.pricingContext; as pricing) {
-    <mat-card class="app-card">
+    <mat-card class="app-card review-card">
       <mat-card-header>
-        <mat-card-title>Accommodation Details</mat-card-title>
+        <mat-card-title>
+          <mat-icon>hotel</mat-icon>
+          Accommodation Details
+        </mat-card-title>
       </mat-card-header>
 
-      <mat-divider></mat-divider>
-
       <mat-card-content>
-        @for (room of pricing.reservationRooms; track room.orderBy) {
-          <div class="room-review">
-            @if (pricing.reservationRooms.length > 1) {
-            <div class="room-header">
-              <strong>Room {{ $index + 1 }}</strong>
-            </div>
-            }
-            <div class="review-row">
-              <span class="review-label">Cabin Grade</span>
+        <div class="review-table review-table-accommodation"
+             [class.single-room]="pricing.reservationRooms.length === 1">
+
+          <div class="review-table-row review-table-row-header">
+            <span>Room</span>
+            <span>Cabin Grade</span>
+            <span>Adults</span>
+            <span>Children</span>
+            <span>Infants</span>
+          </div>
+
+          @for (room of pricing.reservationRooms;
+            track room.orderBy) {
+
+            <div class="review-table-row">
+              <span>{{ room.orderBy }}</span>
               <span title="{{ room.categoryId }}">
                 {{ lookupService.getDescription(lookups, 'category', room.categoryId) }}
               </span>
-            </div>
-            <div class="review-row">
-              <span class="review-label">Adults</span>
+
               <span>{{ room.adultCount }}</span>
+              <span>{{ room.childCount }}</span>
+              <span>{{ room.infantCount }}</span>
+
             </div>
-            @if (room.childCount > 0) {
-              <div class="review-row">
-                <span class="review-label">Children</span>
-                <span>{{ room.childCount }}</span>
-              </div>
-            }
-            @if (room.infantCount > 0) {
-              <div class="review-row">
-                <span class="review-label">Infants</span>
-                <span>{{ room.infantCount }}</span>
-              </div>
-            }
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
+<div class="container-stepper">
+  @if (reviewContext?.pricingContext; as pricing) {
+    <mat-card class="app-card review-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>group</mat-icon>
+          Guest Details
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="review-table review-table-guests">
+
+          <div class="review-table-row review-table-row-header">
+            <span>
+              {{
+                pricing.reservationRooms.length > 1
+                  ? 'Room/Guest' : 'Guest'
+              }}
+            </span>
+            <span>First/Middle Name</span>
+            <span>Last Name</span>
+            <span>Date of Birth</span>
           </div>
 
+          @for (room of pricing.reservationRooms;
+            track room.orderBy) {
 
-          @if (!$last) {
-            <mat-divider></mat-divider>
+            @for (guest of room.reservationRoomGuests;
+              track guest.guestNumber) {
+
+              <div class="review-table-row">
+                <span>
+                  @if (pricing.reservationRooms.length > 1) {
+                    {{ room.orderBy }}/{{ guest.guestNumber }}
+                  } @else {
+                    {{ guest.guestNumber }}
+                  }
+                </span>
+
+                <span>
+                  {{ guest.bookingFirstName }}
+                  {{ guest.bookingMiddleName }}
+                </span>
+
+                <span>{{ guest.bookingLastName }}</span>
+
+                <span>
+                  {{ guest.bookingBirthDate | date:'d MMM yyyy' }}
+                </span>
+              </div>
+
+            }
           }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+</div>
+<div class="container-stepper">
+  @if (reviewContext?.pricingContext; as pricing) {
+    <mat-card class="app-card review-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>receipt_long</mat-icon>
+          Pricing Summary
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        @if (pricing.reservationPricing; as reservationPricing) {
+
+          <div class="review-table review-table-pricing">
+
+            <div class="review-table-row review-table-row-header">
+              <span>
+                {{
+                  reservationPricing.reservationRooms.length > 1
+                    ? 'Room/Guest' : 'Guest'
+                }}
+              </span>
+              <span>Occupancy</span>
+              <span>Rate Type</span>
+              <span>Price Type</span>
+              <span class="amount">Price ({{ reservationCurrencyCode }})</span>
+            </div>
+
+            @for (room of reservationPricing.reservationRooms;
+              track room.roomNumber) {
+
+              @for (guest of room.reservationRoomGuests;
+                track guest.guestNumber) {
+
+                @let price = guest.eventCategoryPrice;
+                @let currency = reservationPricing.currency;
+
+                <div class="review-table-row">
+                  <span>
+                    @if (reservationPricing.reservationRooms.length > 1) {
+                      {{ room.roomNumber }}/{{ guest.guestNumber }}
+                    } @else {
+                      {{ guest.guestNumber }}
+                    }
+                  </span>
+
+                  <span>
+                    {{ getLookupDescription('occupancyType', price.occupancyTypeId) }}
+                  </span>
+
+                  <span>
+                    {{ getLookupDescription('rateType', price.rateTypeId) }}
+                  </span>
+
+                  <span>
+                    {{ getLookupDescription('type', price.typeId) }}
+                  </span>
+
+                  <span class="amount">
+                    {{ price.price | number:'1.2-2' }}
+                  </span>
+                </div>
+              }
+            }
+
+            <div class="review-table-row review-table-row-total">
+              <span class="total-label">Reservation Total</span>
+
+              <span class="amount">
+                {{ reservationCurrencyCode }}&nbsp;{{ getTotal() | number:'1.2-2' }}
+              </span>
+            </div>
+
+          </div>
+
+        } @else {
+          <div class="no-pricing">
+            Pricing has not been calculated.
+          </div>
         }
       </mat-card-content>
     </mat-card>
@@ -91,32 +227,187 @@
 </div>
 
 
-<div class="container-stepper">
-  @if (reviewContext?.event; as event) {
-    <mat-card class="app-card">
-      <mat-card-header>
-        <mat-card-title>Guest Details</mat-card-title>
-      </mat-card-header>
+<!--<div class="container-stepper">-->
+<!--  @if (reviewContext; as context) {-->
+<!--    <mat-card class="app-card">-->
+<!--      <mat-card-header>-->
+<!--        <mat-card-title>Pricing Summary</mat-card-title>-->
+<!--      </mat-card-header>-->
 
-      <mat-divider></mat-divider>
+<!--      <mat-divider></mat-divider>-->
 
-      <mat-card-content>
-      </mat-card-content>
-    </mat-card>
-  }
-</div>
+<!--      <mat-card-content>-->
+<!--        <app-pricing-->
+<!--          [pricingContext]="context.pricingContext">-->
+<!--        </app-pricing>-->
+<!--      </mat-card-content>-->
+<!--    </mat-card>-->
+<!--  }-->
+<!--</div>-->
 
-<div class="container-stepper">
-  @if (reviewContext?.event; as event) {
-    <mat-card class="app-card">
-      <mat-card-header>
-        <mat-card-title>Pricing Summary</mat-card-title>
-      </mat-card-header>
 
-      <mat-divider></mat-divider>
+<!--<div class="container-stepper">-->
+<!--  @if (reviewContext?.event; as event) {-->
+<!--    <mat-card class="app-card">-->
+<!--      <mat-card-header>-->
+<!--        <mat-card-title>Guest Details</mat-card-title>-->
+<!--      </mat-card-header>-->
 
-      <mat-card-content>
-      </mat-card-content>
-    </mat-card>
-  }
-</div>
+<!--      <mat-divider></mat-divider>-->
+
+<!--      <mat-card-content>-->
+<!--        @for (room of reviewContext?.pricingContext?.reservationRooms; track room.orderBy) {-->
+<!--          <div class="review-room">-->
+<!--            @if ($count > 1) {-->
+<!--              <h3>Room {{ room.orderBy }}</h3>-->
+<!--            }-->
+<!--            <div class="room-occupancy">-->
+<!--              Adults: {{ room.adultCount }} | Children: {{ room.childCount }} | Infants: {{ room.infantCount }}-->
+<!--            </div>-->
+
+<!--            <table class="guest-table">-->
+<!--              <thead>-->
+<!--              <tr>-->
+<!--                <th>Guest</th>-->
+<!--                <th>First Name</th>-->
+<!--                <th>Middle Name</th>-->
+<!--                <th>Last Name</th>-->
+<!--                <th>Date of Birth</th>-->
+<!--              </tr>-->
+<!--              </thead>-->
+
+<!--              <tbody>-->
+<!--                @for (guest of room.reservationRoomGuests;-->
+<!--                  track guest.guestNumber) {-->
+<!--                  <tr>-->
+<!--                    <td>{{ guest.guestNumber }}</td>-->
+<!--                    <td>{{ guest.bookingFirstName }}</td>-->
+<!--                    <td>{{ guest.bookingMiddleName }}</td>-->
+<!--                    <td>{{ guest.bookingLastName }}</td>-->
+<!--                    <td>-->
+<!--                      {{ guest.bookingBirthDate | date:'MMM d, yyyy' }}-->
+<!--                    </td>-->
+<!--                  </tr>-->
+<!--                }-->
+<!--              </tbody>-->
+<!--            </table>-->
+<!--          </div>-->
+<!--        }-->
+<!--      </mat-card-content>-->
+<!--    </mat-card>-->
+<!--  }-->
+<!--</div>-->
+
+<!--<div class="container-stepper">-->
+<!--  @if (reviewContext?.pricingContext; as pricing) {-->
+<!--    <mat-card class="app-card review-card">-->
+<!--      <mat-card-header>-->
+<!--        <mat-card-title>-->
+<!--          <mat-icon>hotel</mat-icon>-->
+<!--          Accommodation Details-->
+<!--        </mat-card-title>-->
+<!--      </mat-card-header>-->
+
+<!--      <mat-card-content>-->
+<!--        @for (room of pricing.reservationRooms; track room.orderBy) {-->
+<!--          <div class="review-table-accommodation-row">-->
+<!--            @if (pricing.reservationRooms.length > 1) {-->
+<!--              <div class="review-detail">-->
+<!--                <span class="review-label">Room</span>-->
+<!--                <span class="review-value">{{ $index + 1 }}</span>-->
+<!--              </div>-->
+<!--            }-->
+
+<!--            <div class="review-detail">-->
+<!--              <span class="review-label">Cabin Grade</span>-->
+<!--              <span class="review-value" title="{{ room.categoryId }}">-->
+<!--                {{ lookupService.getDescription(lookups, 'category', room.categoryId) }}-->
+<!--              </span>-->
+<!--            </div>-->
+
+<!--            <div class="review-detail">-->
+<!--              <span class="review-label">Adults</span>-->
+<!--              <span class="review-value">{{ room.adultCount }}</span>-->
+<!--            </div>-->
+
+<!--            @if (room.childCount > 0) {-->
+<!--              <div class="review-detail">-->
+<!--                <span class="review-label">Children</span>-->
+<!--                <span class="review-value">{{ room.childCount }}</span>-->
+<!--              </div>-->
+<!--            }-->
+
+<!--            @if (room.infantCount > 0) {-->
+<!--              <div class="review-detail">-->
+<!--                <span class="review-label">Infants</span>-->
+<!--                <span class="review-value">{{ room.infantCount }}</span>-->
+<!--              </div>-->
+<!--            }-->
+
+<!--          </div>-->
+
+<!--          @if (!$last) {-->
+<!--            <mat-divider></mat-divider>-->
+<!--          }-->
+<!--        }-->
+<!--      </mat-card-content>-->
+<!--    </mat-card>-->
+<!--  }-->
+<!--</div>-->
+<!--<div class="container-stepper">-->
+<!--  @if (reviewContext?.pricingContext; as pricing) {-->
+<!--    <mat-card class="app-card review-card">-->
+<!--      <mat-card-header>-->
+<!--        <mat-card-title>-->
+<!--          <mat-icon>group</mat-icon>-->
+<!--          Guest Details-->
+<!--        </mat-card-title>-->
+<!--      </mat-card-header>-->
+
+<!--      <mat-card-content>-->
+<!--        <div class="review-table review-table-guests">-->
+
+<!--          <div class="review-table-guest-row review-table-guest-row-header">-->
+<!--            <span>-->
+<!--              {{ pricing.reservationRooms.length > 1-->
+<!--                ? 'Room/Guest' : 'Guest' }}-->
+<!--            </span>-->
+<!--            <span>First/Middle Name</span>-->
+<!--            <span>Last Name</span>-->
+<!--            <span>Date of Birth</span>-->
+<!--          </div>-->
+
+<!--          @for (room of pricing.reservationRooms;-->
+<!--            track room.orderBy) {-->
+
+<!--            @for (guest of room.reservationRoomGuests;-->
+<!--              track guest.guestNumber) {-->
+
+<!--              <div class="review-table-guest-row">-->
+<!--                <span>-->
+<!--                  @if (pricing.reservationRooms.length > 1) {-->
+<!--                    {{ room.orderBy }}/{{ guest.guestNumber }}-->
+<!--                  } @else {-->
+<!--                    {{ guest.guestNumber }}-->
+<!--                  }-->
+<!--                </span>-->
+
+<!--                <span>-->
+<!--                  {{ guest.bookingFirstName }}-->
+<!--                  {{ guest.bookingMiddleName }}-->
+<!--                </span>-->
+
+<!--                <span>{{ guest.bookingLastName }}</span>-->
+
+<!--                <span>-->
+<!--                  {{ guest.bookingBirthDate | date:'dd MMM yyyy' }}-->
+<!--                </span>-->
+<!--              </div>-->
+
+<!--            }-->
+<!--          }-->
+<!--        </div>-->
+<!--      </mat-card-content>-->
+<!--    </mat-card>-->
+<!--  }-->
+<!--</div>-->

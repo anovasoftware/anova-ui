@@ -15,6 +15,7 @@ export interface Row {
 }
 export interface LookupOptions {
   id: string;
+  code: string;
   description: string;
 }
 

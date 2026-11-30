@@ -103,45 +103,6 @@ export class ReservationRoomService {
       )
     });
   }
-//   createReservationRoomFormGroupFromRoom(
-//     room: ReservationRoom
-//   ): FormGroup {
-//     return this.fb.group({
-//       reservation_room_id: [room.reservationRoomId],
-//       status_id: [room.statusId],
-//       order_by: [room.orderBy],
-//       adult_count: [room.adultCount],
-//       child_count: [room.childCount],
-//       infant_count: [room.infantCount],
-//       category_id: [room.categoryId],
-//       room_id: [room.roomId],
-//
-//       reservation_room_guests: this.fb.array(
-//         (room.reservationRoomGuests ?? []).map(
-//           guest => this.createReservationRoomGuestFormGroupFromApi(guest)
-//         )
-//       )
-//     });
-//   }
-//
-//   createReservationRoomGuestFormGroupFromApi(
-//     guest: ReservationRoomGuest
-//   ): FormGroup {
-//     return this.fb.group({
-//       reservation_room_guest_id: [guest.reservationRoomGuestId],
-//       guest_number: [guest.guestNumber],
-//       type_id: [guest.typeId],
-//       status_id: [guest.statusId],
-//       person_id: [guest.personId],
-//       responsible_reservation_room_guest_id: [
-//         guest.responsibleReservationRoomGuestId
-//       ],
-//       occupancy_type_id: [guest.occupancyTypeId],
-//       booking_first_name: [guest.bookingFirstName],
-//       booking_last_name: [guest.bookingLastName]
-//     });
-//   }
-//
 
   addRoom(formGroup: FormGroup): void {
     const rooms = formGroup.get('reservation_rooms') as FormArray;

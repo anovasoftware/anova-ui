@@ -32,7 +32,7 @@ import {CurrencyConstants} from '../../../../constants/currency_constants';
 import {ReservationPricing} from '../../../models/event-category-price';
 import {ReservationPrice} from '../../../models/reservation-price';
 import {ReservationPriceService} from '../../../services/res/reservation-price.service';
-import {PricingComponent} from './pricing/pricing.component';
+// import {PricingComponent} from './pricing/pricing.component';
 import {CaseUtility} from '../../utilities/case-utilities';
 import {ReviewComponent} from './review/review.component';
 import {PricingContext, ReviewContext} from './reservation-contexts';
@@ -56,7 +56,7 @@ import {ReservationSnake} from '../../../models/reservation.model';
     MatIcon,
     WidgetSelect1Component,
     WidgetReservationRoomGuestComponent,
-    PricingComponent,
+    // PricingComponent,
     ReviewComponent,
   ],
   templateUrl: './page017.component.html',
@@ -142,6 +142,8 @@ export class Page017Component extends PageBaseComponent {
   loadReservation(): void {
     this.componentLoaded = false;
 
+    // for testing:
+
     this.formService.loadForm(this.formId, this.formAction, this.recordId, this.formParams).subscribe({
       next: response => {
         if (!response.success) {
@@ -159,8 +161,11 @@ export class Page017Component extends PageBaseComponent {
           this.reservationRooms = reservationRoomField?.collection ?? [];
           this.reservationPrices = reservationPriceField?.collection ?? [];
 
-
           this.categoryField = this.getFormField('category_id');
+
+          if (this.reservationRooms.length > 0) {
+            this.formGroup.get('room_count')?.setValue(this.reservationRooms.length, {emitEvent: false});
+          }
 
           this.reservationRoomService.syncRooms(
             this.formGroup,
@@ -305,7 +310,7 @@ export class Page017Component extends PageBaseComponent {
   }
 
   canContinueRoomsAndGuests(): boolean {
-    const hasPrimaryContact = !!this.formGroup.get('contact_person_id')?.value;
+    const hasPrimaryContact = !!this.formGroup.get('contact_client_person_id')?.value;
     const hasAdult = this.reservationRoomForms.some(
       room => Number(room.get('adult_count')?.value || 0) > 0
     );
@@ -314,7 +319,7 @@ export class Page017Component extends PageBaseComponent {
   }
 
   canContinueAccommodation(): boolean {
-    let valid = this.formGroup.get('contact_person_id')?.valid ?? false;
+    let valid = this.formGroup.get('contact_client_person_id')?.valid ?? false;
 
     if (valid) {
       valid = this.reservationRoomForms.every(
@@ -354,6 +359,8 @@ export class Page017Component extends PageBaseComponent {
       })
     };
 
+    console.log('Pricing Request Body:', JSON.stringify(body, null, 2));
+    console.log('Pricing Request Params:', params.toString());
     this.reservationService.calculatePricing(body, params).subscribe({
       next: response => {
         if (!response.success) {
@@ -366,7 +373,8 @@ export class Page017Component extends PageBaseComponent {
           this.reservationPricing = response.data;
           this.lookups = response.data.lookups ?? {};
 
-          this.updatePricingContext();
+          this.onPricingContinue();
+          // this.updatePricingContext();
 
           this.reservationPriceService.syncReservationPrices(
             this.formGroup,

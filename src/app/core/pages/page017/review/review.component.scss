@@ -1,10 +1,88 @@
-.review-row {
-  display: flex;
-  gap: 24px;
-  padding: 8px 0;
+@use 'styles/variables';
+
+// Cruise details
+.review-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: variables.$spacing-unit * 2;
 }
 
-.review-label {
-  font-weight: 500;
-  min-width: 100px;
+// Common review table
+.review-table {
+  overflow-x: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.review-table-row {
+  display: grid;
+  align-items: center;
+  gap: variables.$spacing-unit;
+  padding: 4px 0;
+  font-size: 13px;
+  border-bottom: none;
+}
+
+.review-table-row-header {
+  font-size: 12px;
+  font-weight: 400;
+  color: variables.$fg-main;
+  border-bottom: 1px solid #e0e0e0;
+  padding-top: 0;
+}
+
+// Accommodation details
+.review-table-accommodation {
+  .review-table-row {
+    grid-template-columns: 90px 1.0fr 1fr 1fr 1fr;
+    min-width: 480px;
+  }
+
+  &.single-room {
+    .review-table-row {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+  }
+}
+
+// Guest details
+.review-table-guests {
+  .review-table-row {
+    grid-template-columns: 90px 1.0fr 1fr 1fr 1fr;
+    min-width: 480px;
+  }
+}
+
+// Responsive layouts
+@media (max-width: 600px) {
+  .review-details-grid {
+    grid-template-columns: 1fr;
+    gap: variables.$spacing-unit;
+  }
+}
+
+// Pricing summary
+.review-table-pricing {
+  .review-table-row {
+    grid-template-columns: 90px 1fr 1fr 1fr 1fr;
+    min-width: 520px;
+  }
+
+  .amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .review-table-row-total {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 4px;
+    padding-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: variables.$fg-primary;
+  }
+
+  .total-label {
+    grid-column: 1 / -2;
+  }
 }

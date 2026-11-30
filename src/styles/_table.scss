@@ -1,0 +1,31 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use 'styles/themes' as theme;
+@use 'styles/variables';
+
+
+.review-table {
+  margin-top: 16px;
+}
+
+.review-table-guest-row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+
+  padding: 12px 4px;
+
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.review-table-row-total {
+  font-weight: 500;
+  border-bottom: none;
+}
+
+.pricing-table-row-header {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.7;
+}

@@ -6,6 +6,11 @@
     <div class="booking-main">
       <mat-stepper #stepper linear>
         <mat-step label="Cruise" [completed]="!!selectedEvent">
+          <app-widget-select1
+            [field]="getFormField('currency_id')"
+            [formGroup]="formGroup">
+          </app-widget-select1>
+
           <app-grid-manager
             [gridId]="GridConstants.SELECT_EVENT_FOR_BOOKING"
             (recordSelected)="onEventSelected($event)"
@@ -24,7 +29,7 @@
           <h3>Rooms and Guests</h3>
           <div class="layout-width-md">
             <app-widget-autocomplete
-              [field]="getFormField('contact_person_id')"
+              [field]="getFormField('contact_client_person_id')"
               [formGroup]="formGroup">
             </app-widget-autocomplete>
 
@@ -91,27 +96,26 @@
           </div>
         </mat-step>
 
-        <mat-step label="Pricing">
-          <app-pricing [pricingContext]="pricingContext"></app-pricing>
+        <!--        <mat-step label="Pricing">-->
+        <!--          <app-pricing [pricingContext]="pricingContext"></app-pricing>-->
 
-          <div class="step-actions">
-            <button mat-raised-button matStepperPrevious type="button">
-              Back
-            </button>
-            <button mat-raised-button
-                    matStepperNext
-                    color="primary"
-                    type="button"
-                    [disabled]="!canContinuePricing()"
-                    (click)="onPricingContinue()">
-              Continue
-            </button>
-          </div>
-        </mat-step>
+        <!--          <div class="step-actions">-->
+        <!--            <button mat-raised-button matStepperPrevious type="button">-->
+        <!--              Back-->
+        <!--            </button>-->
+        <!--            <button mat-raised-button-->
+        <!--                    matStepperNext-->
+        <!--                    color="primary"-->
+        <!--                    type="button"-->
+        <!--                    [disabled]="!canContinuePricing()"-->
+        <!--                    (click)="onPricingContinue()">-->
+        <!--              Continue-->
+        <!--            </button>-->
+        <!--          </div>-->
+        <!--        </mat-step>-->
 
         <mat-step label="Review">
-          <app-review [reviewContext]="reviewContext">
-          </app-review>
+          <app-review [reviewContext]="reviewContext"></app-review>
 
           <div class="step-actions">
             <button mat-raised-button matStepperPrevious type="button">
@@ -123,30 +127,30 @@
                     type="button"
                     [disabled]="!canContinueAccommodation()"
                     (click)="onAccommodationContinue()">
-              Complete Booking
+              Complete Reservation
             </button>
           </div>
         </mat-step>
 
 
-        <mat-step label="Review">
-          <h3>Review Booking</h3>
+        <!--        <mat-step label="Review">-->
+        <!--          <h3>Review Reservation</h3>-->
 
-          <div class="step-actions">
-            <button mat-raised-button matStepperNext>
-              Back
-            </button>
+        <!--          <div class="step-actions">-->
+        <!--            <button mat-raised-button matStepperNext>-->
+        <!--              Back-->
+        <!--            </button>-->
 
-            <button mat-button="filled">
-              Create Booking
-            </button>
-          </div>
-        </mat-step>
+        <!--            <button mat-button="filled">-->
+        <!--              Create Reservation-->
+        <!--            </button>-->
+        <!--          </div>-->
+        <!--        </mat-step>-->
 
       </mat-stepper>
     </div>
     <div class="booking-summary">
-      <h3>Booking Summary</h3>
+      <h3>Reservation Summary</h3>
 
       <div class="summary-section">
         <div class="summary-title">Agency</div>

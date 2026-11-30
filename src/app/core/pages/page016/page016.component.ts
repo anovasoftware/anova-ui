@@ -49,7 +49,7 @@ export class Page016Component extends PageBaseComponent {
 
     if (!user?.agency) {
       event.cancel = true;
-      const message = 'Access denied. Must be a travel agent to create a new booking.'
+      const message = 'Access denied. Must be a travel agent to create a new reservation.'
       this.snackBar.open(message, 'OK', {
         duration: 5000
       });

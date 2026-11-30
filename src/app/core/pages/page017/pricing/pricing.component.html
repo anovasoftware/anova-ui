@@ -1,69 +1,69 @@
-<div class="stepper-header">
-  <div>
-    <h3>Pricing</h3>
-    <p>Review the calculated cruise fare before continuing.</p>
-  </div>
-</div>
+<!--&lt;!&ndash;<div class="stepper-header">&ndash;&gt;-->
+<!--&lt;!&ndash;  <div>&ndash;&gt;-->
+<!--&lt;!&ndash;    <h3>Pricing</h3>&ndash;&gt;-->
+<!--&lt;!&ndash;    <p>Review the calculated cruise fare before continuing.</p>&ndash;&gt;-->
+<!--&lt;!&ndash;  </div>&ndash;&gt;-->
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
 
-<div class="container-stepper">
-  @if (reservationPricing) {
-    @for (room of reservationPricing.reservationRooms; track room.roomNumber) {
-      <mat-card class="app-card">
-        <mat-card-header>
-          @if (reservationPricing.reservationRooms.length > 1) {
-            <mat-card-title>
-              Room {{ room.roomNumber }}
-            </mat-card-title>
-          }
-          <mat-card-subtitle title="ID={{ room.categoryId }}">
-            Cabin Grade: {{ lookupService.getDescription(lookups, 'category', room.categoryId) }}
-          </mat-card-subtitle>
-        </mat-card-header>
 
-        <mat-card-content>
-          <div class="pricing-table">
-            <div class="pricing-row pricing-row-header">
-              <span>Guest</span>
-              <span>Occupancy</span>
-              <span>Rate Type</span>
-              <span>Price Type</span>
-              <span class="amount">Price</span>
-            </div>
+<!--  @if (reservationPricing) {-->
+<!--    @for (room of reservationPricing.reservationRooms; track room.roomNumber) {-->
+<!--      <mat-card class="app-card">-->
+<!--        <mat-card-header>-->
+<!--          @if (reservationPricing.reservationRooms.length > 1) {-->
+<!--            <mat-card-title>-->
+<!--              Room {{ room.roomNumber }}-->
+<!--            </mat-card-title>-->
+<!--          }-->
+<!--          <mat-card-subtitle title="ID={{ room.categoryId }}">-->
+<!--            Cabin Grade: {{ lookupService.getDescription(lookups, 'category', room.categoryId) }}-->
+<!--          </mat-card-subtitle>-->
+<!--        </mat-card-header>-->
 
-            @for (guest of room.reservationRoomGuests; track guest.guestNumber) {
-              <div class="pricing-row">
-                @let price = guest.eventCategoryPrice;
-                @let currency = reservationPricing.currency;
-                <span>{{ getGuestDisplayName(room.roomNumber, guest.guestNumber) }}</span>
-                <span>{{ getLookupDescription('occupancyType', price.occupancyTypeId) }}</span>
-                <span>{{ getLookupDescription('rateType', price.rateTypeId) }}</span>
-                <span>{{ getLookupDescription('type', price.typeId) }}</span>
+<!--        <mat-card-content>-->
+<!--          <div class="review-table">-->
+<!--            <div class="review-table-guest-row review-table-guest-row-header">-->
+<!--              <span>Guest</span>-->
+<!--              <span>Occupancy</span>-->
+<!--              <span>Rate Type</span>-->
+<!--              <span>Price Type</span>-->
+<!--              <span class="amount">Price</span>-->
+<!--            </div>-->
 
-                <span class="amount">{{ price.price | currency:currency.code:'symbol':'1.2-2' }}</span>
-              </div>
-            }
-            <div class="pricing-row pricing-row-total">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span>Total</span>
-              <span class="amount">
-                {{ getTotal() | currency:reservationPricing.currency.code:'symbol':'1.2-2' }}
-              </span>
-            </div>
-          </div>
-        </mat-card-content>
-      </mat-card>
-    }
-<!--    <div class="pricing-total">-->
-<!--      <span>Total</span>-->
-<!--      <span>-->
-<!--        {{ getTotal() | currency:reservationPricing.currency.code:'symbol':'1.2-2' }}-->
-<!--      </span>-->
+<!--            @for (guest of room.reservationRoomGuests; track guest.guestNumber) {-->
+<!--              <div class="review-table-guest-row">-->
+<!--                @let price = guest.eventCategoryPrice;-->
+<!--                @let currency = reservationPricing.currency;-->
+<!--                <span>{{ getGuestDisplayName(room.roomNumber, guest.guestNumber) }}</span>-->
+<!--                <span>{{ getLookupDescription('occupancyType', price.occupancyTypeId) }}</span>-->
+<!--                <span>{{ getLookupDescription('rateType', price.rateTypeId) }}</span>-->
+<!--                <span>{{ getLookupDescription('type', price.typeId) }}</span>-->
+
+<!--                <span class="amount">{{ price.price | currency:currency.code:'symbol':'1.2-2' }}</span>-->
+<!--              </div>-->
+<!--            }-->
+<!--            <div class="review-table-guest-row review-table-row-total">-->
+<!--              <span></span>-->
+<!--              <span></span>-->
+<!--              <span></span>-->
+<!--              <span>Total</span>-->
+<!--              <span class="amount">-->
+<!--                {{ getTotal() | currency:reservationPricing.currency.code:'symbol':'1.2-2' }}-->
+<!--              </span>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </mat-card-content>-->
+<!--      </mat-card>-->
+<!--    }-->
+<!--&lt;!&ndash;    <div class="pricing-total">&ndash;&gt;-->
+<!--&lt;!&ndash;      <span>Total</span>&ndash;&gt;-->
+<!--&lt;!&ndash;      <span>&ndash;&gt;-->
+<!--&lt;!&ndash;        {{ getTotal() | currency:reservationPricing.currency.code:'symbol':'1.2-2' }}&ndash;&gt;-->
+<!--&lt;!&ndash;      </span>&ndash;&gt;-->
+<!--&lt;!&ndash;    </div>&ndash;&gt;-->
+<!--  } @else {-->
+<!--    <div class="no-pricing">-->
+<!--      Pricing has not been calculated.-->
 <!--    </div>-->
-  } @else {
-    <div class="no-pricing">
-      Pricing has not been calculated.
-    </div>
-  }
-</div>
+<!--  }-->
+

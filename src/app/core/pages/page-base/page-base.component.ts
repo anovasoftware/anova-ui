@@ -119,17 +119,17 @@ export abstract class PageBaseComponent implements OnInit {
     return <string>this.globalService.currentClient?.clientExtension?.clientExtensionId;
   }
 
-  getLookupDescription(
-    lookupName: string,
-    id: string
-  ): string {
-
-    const options = this.lookups?.[lookupName]?.options ?? [];
-
-    const option = options.find(
-      (item: any) => item.id === id
-    );
-
-    return option?.description ?? id;
-  }
+  // getLookupDescription(
+  //   lookupName: string,
+  //   id: string
+  // ): string {
+  //
+  //   const options = this.lookups?.[lookupName]?.options ?? [];
+  //
+  //   const option = options.find(
+  //     (item: any) => item.id === id
+  //   );
+  //
+  //   return option?.description ?? id;
+  // }
 }

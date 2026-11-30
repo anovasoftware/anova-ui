@@ -6,20 +6,16 @@ $spacing-unit: 8px;
 
 // special colors
 $fg-sea: #4dd0e1;
-//$fg-main: map.get(theme.$primary-palette, 40);
 $fg-main: map.get(theme.$neutral-palette, 40);
+
 $bg-button: map.get(theme.$highlight-palette, 40);
 $fg-button: map.get(theme.$primary-palette, 100);
 
+$fg-primary: map.get(theme.$primary-palette, 40);
+$bg-primary-light: map.get(theme.$primary-palette, 95);
+$bg-primary-pale: map.get(theme.$primary-palette, 98);
+
 $highlight: map.get(theme.$highlight-palette, 50);
-//$primary-color: #0a3d62;
-//$accent-color: #ff6b6b;
-//$background-color: #f5f5f5;
-
-//$primary-bg: map.get(theme.$primary-palette, 40);
-//$primary-fg: white;
-
-
 
 // _custom-palettes.scss
 $custom-blue-palette: (
