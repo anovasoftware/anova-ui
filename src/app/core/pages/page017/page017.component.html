@@ -26,20 +26,51 @@
         </mat-step>
 
         <mat-step label="Rooms and Guests">
-          <h3>Rooms and Guests</h3>
-          <div class="layout-width-md">
-            <app-widget-autocomplete
-              [field]="getFormField('contact_client_person_id')"
-              [formGroup]="formGroup">
-            </app-widget-autocomplete>
+          <div class="stepper-header">
+            <div>
+              <h3>Rooms and Guests</h3>
+              <p>Select the reservation contact and specify the number of guests in each room.</p>
+            </div>
+          </div>
+          <div class="container-stepper">
+            <mat-card class="app-card review-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>person</mat-icon>
+                  Reservation Contact
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="form-field-large">
+                  <app-widget-autocomplete
+                    [field]="getFormField('contact_client_person_id')"
+                    [formGroup]="formGroup">
+                  </app-widget-autocomplete>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
 
-            <app-widget-reservation-room
-              *ngFor="let roomForm of reservationRoomForms; let i = index"
-              [roomForm]="roomForm"
-              [roomNumber]="i + 1"
-              (removeRoom)="removeRoom(i)">
-            </app-widget-reservation-room>
-
+          @for (roomForm of reservationRoomForms; track roomForm; let i = $index) {
+            <div class="container-stepper">
+              <mat-card class="app-card review-card">
+                <mat-card-header>
+                  <mat-card-title>
+                    <mat-icon>hotel</mat-icon>
+                    Room {{ i + 1 }}
+                  </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <app-widget-reservation-room
+                    [roomForm]="roomForm"
+                    [roomNumber]="i + 1"
+                    (removeRoom)="removeRoom(i)">
+                  </app-widget-reservation-room>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          }
+          <div class="container-stepper">
             <div class="step-footer">
               <div class="step-actions">
                 <button mat-raised-button matStepperPrevious type="button">
@@ -54,35 +85,98 @@
                   Continue
                 </button>
               </div>
-
-              <button
-                mat-stroked-button
-                type="button"
-                (click)="addRoom()">
+              <button mat-stroked-button type="button" (click)="addRoom()">
                 <mat-icon>add</mat-icon>
                 Add Another Room
               </button>
             </div>
           </div>
         </mat-step>
+        <!--        <mat-step label="Rooms and Guests">-->
+        <!--          <h3>Rooms and Guests</h3>-->
+        <!--          <div class="layout-width-md">-->
+        <!--            <app-widget-autocomplete-->
+        <!--              [field]="getFormField('contact_client_person_id')"-->
+        <!--              [formGroup]="formGroup">-->
+        <!--            </app-widget-autocomplete>-->
+
+        <!--            <app-widget-reservation-room-->
+        <!--              *ngFor="let roomForm of reservationRoomForms; let i = index"-->
+        <!--              [roomForm]="roomForm"-->
+        <!--              [roomNumber]="i + 1"-->
+        <!--              (removeRoom)="removeRoom(i)">-->
+        <!--            </app-widget-reservation-room>-->
+
+        <!--            <div class="step-footer">-->
+        <!--              <div class="step-actions">-->
+        <!--                <button mat-raised-button matStepperPrevious type="button">-->
+        <!--                  Back-->
+        <!--                </button>-->
+
+        <!--                <button mat-raised-button-->
+        <!--                        matStepperNext-->
+        <!--                        color="primary"-->
+        <!--                        type="button"-->
+        <!--                        [disabled]="!canContinueRoomsAndGuests()">-->
+        <!--                  Continue-->
+        <!--                </button>-->
+        <!--              </div>-->
+
+        <!--              <button-->
+        <!--                mat-stroked-button-->
+        <!--                type="button"-->
+        <!--                (click)="addRoom()">-->
+        <!--                <mat-icon>add</mat-icon>-->
+        <!--                Add Another Room-->
+        <!--              </button>-->
+        <!--            </div>-->
+        <!--          </div>-->
+        <!--        </mat-step>-->
 
         <mat-step label="Accommodation">
-          <h3>Accommodation</h3>
-          <div class="layout-width-md">
-            <div *ngFor="let roomForm of reservationRoomForms; let i = index" class="room-section">
-              <h3 *ngIf="reservationRoomForms.length > 1">Room {{ i + 1 }}</h3>
-              <app-widget-select1
-                [field]="categoryField"
-                [formGroup]="roomForm">
-              </app-widget-select1>
-              <app-widget-reservation-room-guest [roomForm]="roomForm" [roomNumber]="i + 1">
-              </app-widget-reservation-room-guest>
+          <div class="stepper-header">
+            <div>
+              <h3>Accommodation</h3>
+              <p>Select your cabin grade and enter the guest details for each room.</p>
             </div>
+          </div>
+          @for (roomForm of reservationRoomForms; track roomForm; let i = $index) {
+            <div class="container-stepper">
+              <mat-card class="app-card review-card">
+                <mat-card-header>
+                  <mat-card-title>
+                    <mat-icon>hotel</mat-icon>
+                    @if (reservationRoomForms.length > 1) {
+                      Room {{ i + 1 }}
+                    } @else {
+                      Accommodation Details
+                    }
+                  </mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="form-field-large">
+                    <app-widget-select1 [field]="categoryField" [formGroup]="roomForm"></app-widget-select1>
+                  </div>
+                  <app-widget-reservation-room-guest
+                    [roomForm]="roomForm"
+                    [roomNumber]="i + 1">
+                  </app-widget-reservation-room-guest>
+                </mat-card-content>
 
+              </mat-card>
+
+            </div>
+          }
+
+          <div class="container-stepper">
             <div class="step-actions">
-              <button mat-raised-button matStepperPrevious type="button">
+
+              <button mat-raised-button
+                      matStepperPrevious
+                      type="button">
                 Back
               </button>
+
               <button mat-raised-button
                       matStepperNext
                       color="primary"
@@ -94,7 +188,37 @@
 
             </div>
           </div>
+
         </mat-step>
+        <!--        <mat-step label="Accommodation">-->
+        <!--          <h3>Accommodation</h3>-->
+        <!--          <div class="layout-width-md">-->
+        <!--            <div *ngFor="let roomForm of reservationRoomForms; let i = index" class="room-section">-->
+        <!--              <h3 *ngIf="reservationRoomForms.length > 1">Room {{ i + 1 }}</h3>-->
+        <!--              <app-widget-select1-->
+        <!--                [field]="categoryField"-->
+        <!--                [formGroup]="roomForm">-->
+        <!--              </app-widget-select1>-->
+        <!--              <app-widget-reservation-room-guest [roomForm]="roomForm" [roomNumber]="i + 1">-->
+        <!--              </app-widget-reservation-room-guest>-->
+        <!--            </div>-->
+
+        <!--            <div class="step-actions">-->
+        <!--              <button mat-raised-button matStepperPrevious type="button">-->
+        <!--                Back-->
+        <!--              </button>-->
+        <!--              <button mat-raised-button-->
+        <!--                      matStepperNext-->
+        <!--                      color="primary"-->
+        <!--                      type="button"-->
+        <!--                      [disabled]="!canContinueAccommodation()"-->
+        <!--                      (click)="onAccommodationContinue()">-->
+        <!--                Continue-->
+        <!--              </button>-->
+
+        <!--            </div>-->
+        <!--          </div>-->
+        <!--        </mat-step>-->
 
         <!--        <mat-step label="Pricing">-->
         <!--          <app-pricing [pricingContext]="pricingContext"></app-pricing>-->

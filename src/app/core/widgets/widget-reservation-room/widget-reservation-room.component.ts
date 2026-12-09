@@ -2,10 +2,7 @@ import {Component, DestroyRef, EventEmitter, inject, Input, OnInit, Output} from
 import {FormArray, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {WidgetCounterComponent} from '../widget-counter/widget-counter.component';
 import {FormField} from '../../../models/form';
-import {NgIf} from '@angular/common';
 import {FormService} from '../../../services/form.service';
-import {MatButton} from '@angular/material/button';
-import {MatIcon} from '@angular/material/icon';
 import {ReservationRoomService} from '../../../services/res/reservation-room.service';
 
 @Component({
@@ -13,9 +10,6 @@ import {ReservationRoomService} from '../../../services/res/reservation-room.ser
   imports: [
     ReactiveFormsModule,
     WidgetCounterComponent,
-    MatButton,
-    NgIf,
-    MatIcon
   ],
   templateUrl: './widget-reservation-room.component.html',
   styleUrl: './widget-reservation-room.component.scss'

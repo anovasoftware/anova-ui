@@ -11,12 +11,12 @@ import {PricingContext} from '../reservation-contexts';
 @Component({
   selector: 'app-pricing',
   imports: [
-    CurrencyPipe,
-    MatCard,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardSubtitle,
-    MatCardContent,
+    // CurrencyPipe,
+    // MatCard,
+    // MatCardHeader,
+    // MatCardTitle,
+    // MatCardSubtitle,
+    // MatCardContent,
   ],
   templateUrl: './pricing.component.html',
   styleUrl: './pricing.component.scss'

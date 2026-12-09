@@ -141,6 +141,7 @@
     </mat-card>
   }
 </div>
+
 <div class="container-stepper">
   @if (reviewContext?.pricingContext; as pricing) {
     <mat-card class="app-card review-card">
@@ -176,8 +177,7 @@
                 track guest.guestNumber) {
 
                 @let price = guest.eventCategoryPrice;
-                @let currency = reservationPricing.currency;
-
+<!--                @let currency = reservationPricing.currency;-->
                 <div class="review-table-row">
                   <span>
                     @if (reservationPricing.reservationRooms.length > 1) {

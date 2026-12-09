@@ -21,11 +21,11 @@ import {ReservationPricing} from '../../../../models/event-category-price';
     MatCardContent,
     DatePipe,
     MatIcon,
-    CurrencyPipe,
     DecimalPipe,
   ],
   styleUrl: './review.component.scss'
 })
+
 export class ReviewComponent {
   @Input() reviewContext: ReviewContext | null = null;
 

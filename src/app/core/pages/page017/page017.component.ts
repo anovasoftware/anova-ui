@@ -37,6 +37,7 @@ import {CaseUtility} from '../../utilities/case-utilities';
 import {ReviewComponent} from './review/review.component';
 import {PricingContext, ReviewContext} from './reservation-contexts';
 import {ReservationSnake} from '../../../models/reservation.model';
+import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 
 @Component({
   selector: 'app-page017',
@@ -58,6 +59,10 @@ import {ReservationSnake} from '../../../models/reservation.model';
     WidgetReservationRoomGuestComponent,
     // PricingComponent,
     ReviewComponent,
+    MatCard,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
   ],
   templateUrl: './page017.component.html',
   styleUrl: './page017.component.scss'
@@ -70,6 +75,7 @@ export class Page017Component extends PageBaseComponent {
   protected readonly GridConstants = GridConstants;
   protected readonly FormConstants = FormConstants;
   protected readonly TypeConstants = TypeConstants;
+
 
   protected override tabIndexKey = 'tab-page017';
   record: Client | null = null;
