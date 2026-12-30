@@ -245,18 +245,22 @@ export class FormManagerComponent implements OnInit {
         }
       },
       error: (err) => {
-        // Default error message
-        let message = 'Failed to submit form.';
-
-        if (err?.error?.message) {
-          message = err.error.message;
-        } else if (err.status === 0) {
-          // Network error, server unreachable
-          message = 'Network error. Please check your connection.';
-        }
-        this.error = message;
+        this.error = this.formService.getErrorMessage(err);
         this.componentLoaded = true;
       }
+      // error: (err) => {
+      //   // Default error message
+      //   let message = 'Failed to submit form.';
+      //
+      //   if (err?.error?.message) {
+      //     message = err.error.message;
+      //   } else if (err.status === 0) {
+      //     // Network error, server unreachable
+      //     message = 'Network error. Please check your connection.';
+      //   }
+      //   this.error = message;
+      //   this.componentLoaded = true;
+      // }
     });
   }
 

@@ -81,6 +81,18 @@ export class FormService {
     };
   }
 
+  public getErrorMessage(err: any): string {
+    if (err?.error?.message) {
+      return err.error.message;
+    }
+
+    if (err?.status === 0) {
+      return 'Network error. Please check your connection.';
+    }
+
+    return 'Failed to submit form.';
+  }
+
 }
 
 

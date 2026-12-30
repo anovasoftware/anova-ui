@@ -2,28 +2,82 @@
 {{ message }}
 <div class="printable-area" *ngIf="componentLoaded">
   <div class="booking-layout">
-
     <div class="booking-main">
       <mat-stepper #stepper linear>
         <mat-step label="Cruise" [completed]="!!selectedEvent">
-          <app-widget-select1
-            [field]="getFormField('currency_id')"
-            [formGroup]="formGroup">
-          </app-widget-select1>
-
-          <app-grid-manager
-            [gridId]="GridConstants.SELECT_EVENT_FOR_BOOKING"
-            (recordSelected)="onEventSelected($event)"
-            [usePageContainer]="false"
-            [params]="{eventId: pk}">
-          </app-grid-manager>
-
-          <div class="step-actions">
-            <button mat-raised-button matStepperNext [disabled]="!eventSelected" class="continue-button">
-              Continue
-            </button>
+          <div class="stepper-header">
+            <div>
+              <h3>Cruise Selection</h3>
+              <p>Select your reservation currency and preferred cruise.</p>
+            </div>
+          </div>
+          <div class="container-stepper">
+            <mat-card class="app-card review-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>payments</mat-icon>
+                  Reservation Currency
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <div class="form-field-large">
+                  <app-widget-select1 [field]="getFormField('currency_id')" [formGroup]="formGroup">
+                  </app-widget-select1>
+                </div>
+              </mat-card-content>
+            </mat-card>
+          </div>
+          <div class="container-stepper">
+            <mat-card class="app-card review-card">
+              <mat-card-header>
+                <mat-card-title>
+                  <mat-icon>directions_boat</mat-icon>
+                  Available Cruises
+                </mat-card-title>
+              </mat-card-header>
+              <mat-card-content>
+                <app-grid-manager
+                  [gridId]="GridConstants.SELECT_EVENT_FOR_BOOKING"
+                  (recordSelected)="onEventSelected($event)"
+                  [usePageContainer]="false"
+                  [params]="{eventId: pk}">
+                </app-grid-manager>
+              </mat-card-content>
+            </mat-card>
+          </div>
+          <div class="container-stepper">
+            <div class="step-actions">
+              <button mat-raised-button
+                      matStepperNext
+                      color="primary"
+                      type="button"
+                      [disabled]="!eventSelected">
+                Continue
+              </button>
+            </div>
           </div>
         </mat-step>
+
+
+        <!--        <mat-step label="Cruise" [completed]="!!selectedEvent">-->
+        <!--          <app-widget-select1-->
+        <!--            [field]="getFormField('currency_id')"-->
+        <!--            [formGroup]="formGroup">-->
+        <!--          </app-widget-select1>-->
+
+        <!--          <app-grid-manager-->
+        <!--            [gridId]="GridConstants.SELECT_EVENT_FOR_BOOKING"-->
+        <!--            (recordSelected)="onEventSelected($event)"-->
+        <!--            [usePageContainer]="false"-->
+        <!--            [params]="{eventId: pk}">-->
+        <!--          </app-grid-manager>-->
+
+        <!--          <div class="step-actions">-->
+        <!--            <button mat-raised-button matStepperNext [disabled]="!eventSelected" class="continue-button">-->
+        <!--              Continue-->
+        <!--            </button>-->
+        <!--          </div>-->
+        <!--        </mat-step>-->
 
         <mat-step label="Rooms and Guests">
           <div class="stepper-header">
@@ -54,11 +108,17 @@
           @for (roomForm of reservationRoomForms; track roomForm; let i = $index) {
             <div class="container-stepper">
               <mat-card class="app-card review-card">
-                <mat-card-header>
+                <mat-card-header class="room-card-header">
                   <mat-card-title>
                     <mat-icon>hotel</mat-icon>
                     Room {{ i + 1 }}
                   </mat-card-title>
+                  @if (i > 0) {
+                    <button mat-button type="button" class="remove-room" (click)="removeRoom(i)">
+                      <mat-icon>delete_outline</mat-icon>
+                      Remove Room
+                    </button>
+                  }
                 </mat-card-header>
                 <mat-card-content>
                   <app-widget-reservation-room
@@ -170,25 +230,14 @@
 
           <div class="container-stepper">
             <div class="step-actions">
-
-              <button mat-raised-button
-                      matStepperPrevious
-                      type="button">
-                Back
-              </button>
-
-              <button mat-raised-button
-                      matStepperNext
-                      color="primary"
-                      type="button"
+              <button mat-raised-button matStepperPrevious type="button">Back</button>
+              <button mat-raised-button matStepperNext color="primary" type="button"
                       [disabled]="!canContinueAccommodation()"
                       (click)="onAccommodationContinue()">
                 Continue
               </button>
-
             </div>
           </div>
-
         </mat-step>
         <!--        <mat-step label="Accommodation">-->
         <!--          <h3>Accommodation</h3>-->
@@ -249,9 +298,9 @@
                     matStepperNext
                     color="primary"
                     type="button"
-                    [disabled]="!canContinueAccommodation()"
-                    (click)="onAccommodationContinue()">
-              Complete Reservation
+                    [disabled]="submitting"
+                    (click)="completeReservation()">
+            Complete Reservation
             </button>
           </div>
         </mat-step>

@@ -150,3 +150,21 @@
   margin: 0 8px 8px 0;
   padding-left: 0;
 }
+
+.snackbar-error {
+  --mdc-snackbar-container-color: #{map.get(theme.$error-palette, 60)};
+  --mdc-snackbar-supporting-text-color: #{map.get(theme.$error-palette, 100)};
+  --mat-snack-bar-button-color: #{map.get(theme.$error-palette, 100)};
+}
+
+.snackbar-success {
+  --mdc-snackbar-container-color: #15803d;
+  --mdc-snackbar-supporting-text-color: #{map.get(theme.$error-palette, 100)};
+  --mat-snack-bar-button-color: #{map.get(theme.$error-palette, 100)};
+}
+
+.snackbar-warning {
+  --mdc-snackbar-container-color: #b45309;
+  --mdc-snackbar-supporting-text-color: #{map.get(theme.$error-palette, 100)};
+  --mat-snack-bar-button-color: #{map.get(theme.$error-palette, 100)};
+}

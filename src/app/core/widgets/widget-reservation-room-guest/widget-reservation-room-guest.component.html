@@ -1,7 +1,7 @@
 <div *ngIf="reservationRoomGuests.length" class="room-guests">
   <div *ngFor="let guestForm of reservationRoomGuests.controls; let i = index"
     [formGroup]="asFormGroup(guestForm)"
-    class="guest-section">
+    class="form-field-large">
 
     <h4>{{ getGuestLabel(i) }}</h4>
     <div class="guest-fields">

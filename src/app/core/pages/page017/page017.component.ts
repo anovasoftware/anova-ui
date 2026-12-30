@@ -38,6 +38,7 @@ import {ReviewComponent} from './review/review.component';
 import {PricingContext, ReviewContext} from './reservation-contexts';
 import {ReservationSnake} from '../../../models/reservation.model';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {finalize} from 'rxjs';
 
 @Component({
   selector: 'app-page017',
@@ -90,6 +91,8 @@ export class Page017Component extends PageBaseComponent {
   message: string = '';
   formGroup: FormGroup;
   categoryField!: FormField;
+  submitting = false;
+  error: string | null = null;
 
   pricingContext: PricingContext = {
     reservationRooms: [],
@@ -339,13 +342,15 @@ export class Page017Component extends PageBaseComponent {
   }
 
   onAccommodationContinue(): void {
+    const currencyId: string = this.formGroup.get('currency_id')?.value;
     const rooms = this.formGroup.get('reservation_rooms') as FormArray;
 
     const params = new HttpParams()
       .set('typeId', TypeConstants.EVENT_CATEGORY_PRICE_STANDARD)
       .set('rateTypeId', TypeConstants.EVENT_CATEGORY_PRICE_RATE_FIT)
       .set('eventId', this.formGroup.get('event_id')?.value)
-      .set('currencyId', CurrencyConstants.USD)
+      .set('currencyId', currencyId);
+    // .set('currencyId', CurrencyConstants.EUR)
 
     const body = {
       reservation_rooms: rooms.controls.map(room => {
@@ -355,8 +360,7 @@ export class Page017Component extends PageBaseComponent {
         return {
           order_by: room.get('order_by')?.value,
           category_id: room.get('category_id')?.value,
-          currency_id: CurrencyConstants.USD,
-
+          currency_id: currencyId,
           reservation_room_guests: guests.controls.map(guest => ({
             guest_number: guest.get('guest_number')?.value,
             occupancy_type_id: guest.get('occupancy_type_id')?.value
@@ -379,14 +383,12 @@ export class Page017Component extends PageBaseComponent {
           this.reservationPricing = response.data;
           this.lookups = response.data.lookups ?? {};
 
-          this.onPricingContinue();
-          // this.updatePricingContext();
-
           this.reservationPriceService.syncReservationPrices(
             this.formGroup,
             response.data
           );
-          console.log('FORM:', this.formGroup.getRawValue());
+          this.updatePricingContext();
+          this.updateReviewContext();
         }
       },
       error: err => {
@@ -396,23 +398,16 @@ export class Page017Component extends PageBaseComponent {
     });
   }
 
-  canContinuePricing(): boolean {
-    return this.canContinueAccommodation();
-  }
-
-  onPricingContinue(): void {
-    console.log('Pricing Continue clicked');
-    this.updatePricingContext();
-    this.updateReviewContext();
-    console.log('ReviewContext:', this.reviewContext);
-  }
 
   updatePricingContext(): void {
     this.pricingContext = {
       reservationRooms: CaseUtility.toCamelCase<ReservationRoom[]>(
         this.formGroup.get('reservation_rooms')?.getRawValue() ?? []
       ),
-      reservationPrices: this.reservationPrices,
+      // reservationPrices: this.reservationPrices,
+      reservationPrices: CaseUtility.toCamelCase<ReservationPrice[]>(
+        this.formGroup.get('reservation_prices')?.getRawValue() ?? []
+      ),
       reservationPricing: this.reservationPricing,
       lookups: this.lookups
     };
@@ -426,4 +421,72 @@ export class Page017Component extends PageBaseComponent {
       pricingContext: this.pricingContext
     };
   }
+
+  validateReservation(): boolean {
+    let valid = true;
+    if (this.submitting) {
+      // this.error = 'Complete Reservation in progress...';
+      valid = false;
+    } else if (!this.form || !this.formGroup) {
+      this.error = 'Form is not loaded.';
+      valid = false;
+    } else if (this.formGroup.invalid || !this.eventSelected || !this.canContinueRoomsAndGuests() || !this.canContinueAccommodation()) {
+      this.formGroup.markAllAsTouched();
+      this.error = 'Please complete all required fields.';
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  completeReservation(): void {
+    if (this.validateReservation()) {
+      this.error = null;
+      this.submitting = true;
+
+      const payload = {
+        recordId: this.recordId,
+        ...this.formParams,
+        ...this.formGroup.getRawValue()
+      };
+
+      this.formService.submitForm(
+        this.formId,
+        this.recordId,
+        'save',
+        payload
+      ).pipe(
+        finalize(() => {
+          this.submitting = false;
+        })
+      ).subscribe({
+        next: response => {
+          if (!response.success) {
+            this.error = response.message || 'Reservation failed.';
+          } else {
+            this.snackBar.open(
+              'Reservation successfully created.',
+              'Close',
+              {duration: 20000}
+            );
+            this.onReservationCompleted(response);
+          }
+        },
+        error: err => {
+          this.error = this.formService.getErrorMessage(err);
+          this.snackBar.open(this.error, 'Close', {
+            duration: 20000,
+            panelClass: ['snackbar-error']
+          });
+        }
+      });
+    }
+  }
+
+  private onReservationCompleted(response: any): void {
+    console.log('Reservation completed:', response.data);
+
+    this.exitPage();
+  }
+
 }

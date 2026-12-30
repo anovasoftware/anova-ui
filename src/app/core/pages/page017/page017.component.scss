@@ -93,5 +93,21 @@
   margin-bottom: 8px;
 }
 
+.room-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  box-sizing: border-box;
 
+  .remove-room {
+    margin-left: auto;
+    color: map.get(theme.$error-palette, 30);
+    height: 28px;
+    font-size: 12px;
 
+    mat-icon {
+      color: inherit;
+    }
+  }
+}
