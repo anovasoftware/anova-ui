@@ -8,7 +8,7 @@
     <mat-tab label="Reservations">
       <ng-container>
         <app-grid-manager
-          [gridId]="GridConstants.BOOKINGS"
+          [gridId]="GridConstants.RESERVATIONS"
           [usePageContainer]="false"
           [params]="{eventId: pk}"
           (addRequested)="onAddRequested($event)">

@@ -1,11 +1,12 @@
 @use 'sass:map';
 @use 'styles/variables';
 @use 'styles/themes' as theme;
+@use 'styles/colors';
 
 
 .booking-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-columns: minmax(0, 1250px) 280px;
   gap: 24px;
   align-items: start;
 }
@@ -37,7 +38,7 @@
 }
 
 .summary-title {
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 6px;
 }
 
@@ -110,4 +111,22 @@
       color: inherit;
     }
   }
+}
+
+.reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-right: 24px;
+  //border-bottom: 1px solid #e0e0e0;
+}
+
+.booking-reference {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:host ::ng-deep .reservation-stepper .mat-horizontal-stepper-header-container {
+  max-width: 1200px;
 }

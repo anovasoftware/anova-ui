@@ -3,7 +3,16 @@
 <div class="printable-area" *ngIf="componentLoaded">
   <div class="booking-layout">
     <div class="booking-main">
-      <mat-stepper #stepper linear>
+
+      <div class="reservation-header" *ngIf="formAction === 'create'">
+        <h3>Create Reservation</h3>
+      </div>
+
+      <div class="reservation-header" *ngIf="formAction === 'update'">
+        <h3>Edit Reservation</h3>
+      </div>
+
+      <mat-stepper #stepper linear class="reservation-stepper">
         <mat-step label="Cruise" [completed]="!!selectedEvent">
           <div class="stepper-header">
             <div>
@@ -324,6 +333,12 @@
     </div>
     <div class="booking-summary">
       <h3>Reservation Summary</h3>
+
+      <div class="summary-section"  *ngIf="formAction === 'update'">
+        <div class="summary-title">Booking Reference</div>
+        <div class="field-value-large">{{ recordId }}</div>
+      </div>
+
 
       <div class="summary-section">
         <div class="summary-title">Agency</div>

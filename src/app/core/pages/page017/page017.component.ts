@@ -81,7 +81,7 @@ export class Page017Component extends PageBaseComponent {
   protected override tabIndexKey = 'tab-page017';
   record: Client | null = null;
   selectedEvent: Event | null = null;
-  formId = FormConstants.BOOKING;
+  formId = FormConstants.RESERVATION;
   form?: Form;
   reservationRooms: ReservationRoom[] = [];
   reservationPrices: ReservationPrice[] = [];
@@ -262,7 +262,7 @@ export class Page017Component extends PageBaseComponent {
   }
 
   private exitPage(): void {
-    this.navigationService.navigateToMenuId(MenuConstants.BOOKING_MANAGEMENT);
+    this.navigationService.navigateToMenuId(MenuConstants.RESERVATION_MANAGEMENT);
   }
 
 //   get eventSelected(): boolean {

@@ -1,6 +1,7 @@
 @use 'sass:map';
 @use 'styles/variables';
 @use 'styles/themes' as theme;
+@use 'styles/colors';
 
 .form-manager {
   background-color: #0d47a1;
@@ -325,4 +326,17 @@ mat-card.form-card-inline {
 .form-field-large {
   max-width: 400px;
   margin-bottom: 4px;
+}
+
+
+.field-label-large {
+  font-size: 16px;
+  font-weight: 500;
+  color: map.get(theme.$neutral-palette, 50);
+}
+
+.field-value-large {
+  font-size: 16px;
+  font-weight: 500;
+  color: colors.$highlight-color;
 }

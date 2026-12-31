@@ -254,8 +254,8 @@ export class GridComponent implements OnChanges {
 
       void this.router.navigate([`/page${pageId}`], {
         queryParams: {
-          pk,
-          action
+          recordId: pk,
+          formAction: action
         }
       });
     } else if (!formId || formId === FormConstants.NOT_APPLICABLE) {
